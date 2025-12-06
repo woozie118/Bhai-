@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeRide | Premium Car & Bike Rentals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f97316;
+            --accent: #e11d48;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #22c55e;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #ea580c;
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #be123c;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            color: var(--dark);
+            position: relative;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--secondary);
+            border-radius: 5px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(105deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%), 
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Vehicles Section */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        
+        .vehicle-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .vehicle-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .vehicle-img {
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .vehicle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .vehicle-card:hover .vehicle-img img {
+            transform: scale(1.1);
+        }
+        
+        .vehicle-info {
+            padding: 25px;
+        }
+        
+        .vehicle-title {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .vehicle-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .vehicle-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .vehicle-price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--gray);
+        }
+        
+        /* About Section */
+        .about {
+            background: linear-gradient(to bottom, #ffffff 0%, #f0f7ff 100%);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-right: 15px;
+            min-width: 50px;
+        }
+        
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .info-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            min-width: 50px;
+            padding-top: 5px;
+        }
+        
+        .info-text h3 {
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-size: 1.4rem;
+        }
+        
+        /* Booking Page */
+        .booking-page {
+            display: none;
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .booking-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .booking-image img {
+            width: 100%;
+            display: block;
+        }
+        
+        .booking-details {
+            padding: 30px 0;
+        }
+        
+        .booking-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .booking-meta {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+        
+        .booking-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .booking-features {
+            margin-bottom: 30px;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .feature-item i {
+            color: var(--success);
+        }
+        
+        .booking-form {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        
+        /* Back to Main Button */
+        .back-to-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .back-to-main:hover {
+            gap: 12px;
+            color: var(--primary-dark);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content,
+            .contact-content,
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 30px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-car"></i>
+                LuxeRide
+            </a>
+            
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#vehicles">Vehicles</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="btn">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Premium Mobility Solutions</h1>
+                <p>Experience the freedom of the open road with our premium selection of luxury cars and high-performance bikes. Unmatched quality, exceptional service.</p>
+                
+                <div class="hero-btns">
+                    <a href="#vehicles" class="btn">Explore Vehicles</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vehicles Section -->
+        <section id="vehicles">
+            <div class="container">
+                <h2 class="section-title">Our Premium Fleet</h2>
+                
+                <div class="vehicles-grid">
+                    <!-- Car 1 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-badge">Popular</div>
+                        <div class="vehicle-img">
+                            <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Luxury Sedan">
+                        </div>
+                        <div class="vehicle-info">
+                            <h3 class="vehicle-title">Mercedes S-Class</h3>
+                            <div class="vehicle-meta">
+                                <span><i class="fas fa-car"></i> 4 Seats</span>
+                                <span><i class="fas fa-gas-pump"></i> Hybrid</span>
+                                <span><i class="fas fa-cogs"></i> Automatic</span>
+                            </div>
+                            <p>Executive luxury sedan with premium features for business travel or special occasions.</p>
+                            <div class="vehicle-price">$129 <span>/day</span></div>
+                            <button class="btn book-btn" data-id="1" data-name="Mercedes S-Class" data-price="129" data-img="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80">Book Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Car 2 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-img">
+                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="SUV">
+                        </div>
+                        <div class="vehicle-info">
+                            <h3 class="vehicle-title">Range Rover Sport</h3>
+                            <div class="vehicle-meta">
+                                <span><i class="fas fa-car"></i> 5 Seats</span>
+                                <span><i class="fas fa-snowflake"></i> A/C</span>
+                                <span><i class="fas fa-suitcase"></i> 5 Bags</span>
+                            </div>
+                            <p>Luxury SUV with all-terrain capabilities and premium comfort for family adventures.</p>
+                            <div class="vehicle-price">$159 <span>/day</span></div>
+                            <button class="btn book-btn" data-id="2" data-name="Range Rover Sport" data-price="159" data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80">Book Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Bike 1 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-badge">New</div>
+                        <div class="vehicle-img">
+                            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Sports Bike">
+                        </div>
+                        <div class="vehicle-info">
+                            <h3 class="vehicle-title">Ducati Panigale</h3>
+                            <div class="vehicle-meta">
+                                <span><i class="fas fa-bicycle"></i> 1000cc</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 186mph</span>
+                                <span><i class="fas fa-gas-pump"></i> 40mpg</span>
+                            </div>
+                            <p>High-performance sports bike for adrenaline seekers and experienced riders.</p>
+                            <div class="vehicle-price">$89 <span>/day</span></div>
+                            <button class="btn book-btn" data-id="3" data-name="Ducati Panigale" data-price="89" data-img="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80">Book Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Bike 2 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-img">
+                            <img src="https://images.unsplash.com/photo-1558980664-1b96cb9b0d43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Cruiser Bike">
+                        </div>
+                        <div class="vehicle-info">
+                            <h3 class="vehicle-title">Harley Davidson</h3>
+                            <div class="vehicle-meta">
+                                <span><i class="fas fa-bicycle"></i> 1800cc</span>
+                                <span><i class="fas fa-road"></i> Touring</span>
+                                <span><i class="fas fa-chair"></i> 2 Seats</span>
+                            </div>
+                            <p>Iconic cruiser bike for long, comfortable journeys with classic styling.</p>
+                            <div class="vehicle-price">$79 <span>/day</span></div>
+                            <button class="btn book-btn" data-id="4" data-name="Harley Davidson" data-price="79" data-img="https://images.unsplash.com/photo-1558980664-1b96cb9b0d43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="section-title">Why Choose LuxeRide</h2>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Premium Experience, Unbeatable Service</h2>
+                        <p>At LuxeRide, we're passionate about providing exceptional vehicle rental experiences. Our carefully curated fleet features only premium, well-maintained vehicles to ensure your journey is comfortable, safe, and memorable.</p>
+                        <p>With over 12 years in the luxury rental industry, we've perfected our service to offer seamless bookings, transparent pricing, and 24/7 support throughout your rental period.</p>
+                        
+                        <div class="about-features">
+                            <div class="feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <h3>Full Insurance</h3>
+                                    <p>Comprehensive coverage included</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-tools"></i>
+                                <div>
+                                    <h3>Well-Maintained</h3>
+                                    <p>Regularly serviced and inspected</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h3>Nationwide</h3>
+                                    <p>15+ locations across the country</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-headset"></i>
+                                <div>
+                                    <h3>24/7 Support</h3>
+                                    <p>Always available for assistance</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#contact" class="btn" style="margin-top: 20px;">Contact Us</a>
+                    </div>
+                    
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1676&q=80" alt="LuxeRide Service">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <h3>Send us a message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" placeholder="John Smith" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="(123) 456-7890">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject">
+                                    <option value="booking">Booking Inquiry</option>
+                                    <option value="support">Customer Support</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" placeholder="How can we assist you?" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-secondary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-text">
+                                <h3>Our Locations</h3>
+                                <p>123 Luxury Avenue, Downtown</p>
+                                <p>456 Premium Plaza, Uptown</p>
+                                <p>789 Elite Street, Midtown</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="info-text">
+                                <h3>Call Us</h3>
+                                <p>Reservations: (800) 123-4567</p>
+                                <p>Support: (800) 765-4321</p>
+                                <p>Fax: (800) 987-6543</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-text">
+                                <h3>Email Us</h3>
+                                <p>Bookings: bookings@luxeride.com</p>
+                                <p>Support: support@luxeride.com</p>
+                                <p>Partnerships: partners@luxeride.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="info-text">
+                                <h3>Operating Hours</h3>
+                                <p>Monday - Friday: 8:00 AM - 10:00 PM</p>
+                                <p>Saturday - Sunday: 9:00 AM - 8:00 PM</p>
+                                <p>24/7 Emergency Roadside Assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Page -->
+    <section class="booking-page" id="booking-page">
+        <div class="container">
+            <a href="#" class="back-to-main" id="back-to-main">
+                <i class="fas fa-arrow-left"></i> Back to Vehicles
+            </a>
+            
+            <div class="booking-container">
+                <div class="booking-image">
+                    <img id="booking-img" src="" alt="Vehicle Image">
+                </div>
+                
+                <div class="booking-details">
+                    <h2 class="booking-title" id="booking-title">Vehicle Title</h2>
+                    
+                    <div class="booking-meta">
+                        <span><i class="fas fa-car"></i> Luxury Sedan</span>
+                        <span><i class="fas fa-gas-pump"></i> Hybrid</span>
+                        <span><i class="fas fa-cogs"></i> Automatic</span>
+                    </div>
+                    
+                    <div class="booking-price" id="booking-price">$129 <span>/day</span></div>
+                    
+                    <p>Experience the pinnacle of luxury and performance with our premium vehicle. Meticulously maintained and equipped with the latest technology for your comfort and safety.</p>
+                    
+                    <div class="booking-features">
+                        <h3>Key Features</h3>
+                        <div class="feature-list">
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Premium Sound System</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Heated Seats</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Navigation System</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Blind Spot Monitoring</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Adaptive Cruise Control</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Premium Leather Interior</div>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-form">
+                        <h3>Book This Vehicle</h3>
+                        <form action="https://formsubmit.co/fury9134@gmail.com" method="POST">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickup-date">Pickup Date</label>
+                                    <input type="date" id="pickup-date" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="return-date">Return Date</label>
+                                    <input type="date" id="return-date" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickup-location">Pickup Location</label>
+                                    <select id="pickup-location" required>
+                                        <option value="">Select Location</option>
+                                        <option value="downtown">Downtown Branch</option>
+                                        <option value="uptown">Uptown Branch</option>
+                                        <option value="airport">Airport Terminal</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="return-location">Return Location</label>
+                                    <select id="return-location" required>
+                                        <option value="">Select Location</option>
+                                        <option value="downtown">Downtown Branch</option>
+                                        <option value="uptown">Uptown Branch</option>
+                                        <option value="airport">Airport Terminal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="full-name">Full Name</label>
+                                <input type="text" id="full-name" name="Full Name" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email-booking">Email</label>
+                                    <input type="email" id="email-booking" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone-booking">Phone</label>
+                                    <input type="tel" id="phone-booking" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Complete Booking</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LuxeRide</h3>
+                    <p>Premium car and bike rentals for every journey. Experience luxury, performance, and exceptional service with our meticulously maintained fleet.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#vehicles">Our Fleet</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Vehicle Types</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Luxury Sedans</a></li>
+                        <li><a href="#">SUVs & Crossovers</a></li>
+                        <li><a href="#">Sports Cars</a></li>
+                        <li><a href="#">Convertibles</a></li>
+                        <li><a href="#">Adventure Bikes</a></li>
+                        <li><a href="#">Cruiser Bikes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive exclusive offers and updates</p>
+                    
+                    <input type="hidden" name="_subject" value="New Booking from LuxeRide!">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="box">
+
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 LuxeRide Premium Rentals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('nav ul');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                navMenu.classList.remove('active');
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Active Navigation Link on Scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! Our team will contact you shortly.');
+                contactForm.reset();
+            });
+        }
+        
+        // Booking Functionality
+        const bookButtons = document.querySelectorAll('.book-btn');
+        const mainContent = document.getElementById('main-content');
+        const bookingPage = document.getElementById('booking-page');
+        const backButton = document.getElementById('back-to-main');
+        const bookingTitle = document.getElementById('booking-title');
+        const bookingPrice = document.getElementById('booking-price');
+        const bookingImg = document.getElementById('booking-img');
+        
+        bookButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Get vehicle data from data attributes
+                const vehicleName = button.getAttribute('data-name');
+                const vehiclePrice = button.getAttribute('data-price');
+                const vehicleImg = button.getAttribute('data-img');
+                
+                // Update booking page with vehicle details
+                bookingTitle.textContent = vehicleName;
+                bookingPrice.innerHTML = `$${vehiclePrice} <span>/day</span>`;
+                bookingImg.src = vehicleImg;
+                bookingImg.alt = vehicleName;
+                
+                // Show booking page and hide main content
+                mainContent.style.display = 'none';
+                bookingPage.style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Back to main content
+        backButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            bookingPage.style.display = 'none';
+            mainContent.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Booking form submission
+        const bookingForm = document.getElementById('bookingForm');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your booking! A confirmation has been sent to your email.');
+                bookingForm.reset();
+            });
+        }
+        
+        // Set min date for date pickers to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('pickup-date').min = today;
+        document.getElementById('return-date').min = today;
+    </script>
+</body>
+</html>
